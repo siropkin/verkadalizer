@@ -21,7 +21,10 @@ function isVerkadaMenuPage() {
 }
 
 function isMenuImage(img) {
-  return !!(img && img.src && img.src.includes('googleusercontent.com') && img.src.includes('=w1280'));
+  if (!img || !img.src) return false;
+  const w = img.naturalWidth || img.width;
+  const h = img.naturalHeight || img.height;
+  return w >= 800 && h >= 400 && w / h < 2.5;
 }
 
 function queryMenuImages() {
